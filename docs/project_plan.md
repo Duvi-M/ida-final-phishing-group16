@@ -5,7 +5,7 @@ Group 16: Duvan Mendoza, Rushan Khamatyarov, Brian Ariel Minta Gomez.
 Research question: how accurately can the supplied website characteristics distinguish phishing from legitimate records, under an evaluation that prevents identical feature vectors crossing partitions?
 
 1. **Data and objective — complete.** Official archive, schema/label interpretation, completeness and repetition audit, provenance, scope and limitations.
-2. **Exploration and preparation — pending.** Purposeful class-conditional figures and motivated coding decisions; no fabricated continuous measurements.
+2. **Exploration and preparation — complete.** Purposeful class-conditional figures and motivated coding decisions; no fabricated continuous measurements.
 3. **Linear dimension — pending.** PCA using Kaiser, broken stick and condition number constant 10, matching course definitions. Descriptive PCA does not automatically justify predictive feature reduction.
 4. **Evaluation and one-attribute classifiers — pending.** Shared group-aware splits and motivated metrics; evaluate all 30 single-attribute models. Fit preparation only inside training partitions.
 5. **Complete models — pending.** At least three methods; initial candidates are logistic regression, decision tree, random forest and gradient boosting. Tune inside training data; compare on common outer partitions.
