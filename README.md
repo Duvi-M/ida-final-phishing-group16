@@ -6,6 +6,67 @@
 - Rushan Khamatyarov
 - Brian Ariel Minta Gomez
 
+## Team responsibilities — start here
+
+The following division covers **Stages 2–7**. Stage 1 (official data download and audit) is already complete. Each owner is responsible for reproducible code, results, a short English explanation, and slides for their contribution. Coordinate any reassignment with the team before duplicating work.
+
+| Owner | Stages and scope | Required outputs | Dependencies / branch |
+|---|---|---|---|
+| **Duvan Mendoza** | **Stage 2:** exploratory analysis and motivated preprocessing. Coordinate report integration. | Class-conditional plots, data-quality interpretation, documented encoding decisions, reproducible EDA script/notebook, data/preprocessing section. | Can start now. Branch: `eda-preprocessing`. Agree preprocessing choices with Brian and Rushan before model comparisons. |
+| **Rushan Khamatyarov** | **Stage 3:** PCA dimension estimation using **Kaiser, broken stick, and condition number with constant 10**, following the course definitions. **Stage 4:** classifiers using each of the **30 attributes individually**. | PCA dimension table and explanatory plots; per-fold single-attribute results and comparison table; methods/results text. | Descriptive PCA can start now. Predictive evaluation must use Brian's agreed common folds and metrics. Branch: `pca-single-attribute`. |
+| **Brian Ariel Minta Gomez** | **Stage 4:** design and verify the shared validation protocol and metrics. **Stage 5:** tune and compare **at least three complete models**. Initial candidates: logistic regression, decision tree, random forest, gradient boosting. | Saved common fold assignments, leakage checks, justified metrics, tuning protocol, selected hyperparameters, per-fold scores and out-of-fold predictions/confusion matrices. | Start with the shared evaluation protocol so Rushan can reuse it. Branch: `models-validation`. |
+| **All three** | **Stage 6:** interpret results and agree the final recommendation. **Stage 7:** English report and presentation. | Explain model trade-offs, false alarms, missed phishing and limitations; integrate LaTeX report and slides; rehearse 15 minutes plus questions. | Duvan integrates the report; Rushan checks definitions/formulas; Brian reconciles numerical results. Each member writes and reviews their own section. |
+
+### Work order and handoffs
+
+1. **Start in parallel:** Duvan explores the data, Rushan checks the course PCA rules and prepares descriptive PCA, and Brian designs group-aware validation.
+2. **Agree the evaluation protocol before reporting model scores:** Brian documents the split strategy, seeds, primary/secondary metrics and tuning procedure in a pull request. Both teammates review it. Save fold assignments keyed by `row_id`; all predictive comparisons must reuse them.
+3. **Run comparable experiments:** Rushan evaluates single-attribute classifiers; Brian evaluates complete models. Share the same preprocessing conventions wherever appropriate. Document any method-specific differences.
+4. **Integrate evidence:** each owner submits code, generated results, useful figures, and a short explanation of what was done, why, and what the results mean.
+5. **Review and rehearse:** agree the recommendation together, reconcile report and slides, and divide speaking time approximately equally (about five minutes each).
+
+The PCA dimension analysis is a required descriptive exercise. It does **not** automatically imply that all models must use PCA. Any PCA used for prediction must be fitted inside training folds.
+
+### Shared data and evaluation rules
+
+- Use `data/processed/phishing_audited.csv`. Preserve `data/raw/` unchanged.
+- **X:** exactly the 30 original predictor columns. **y:** `is_phishing`, where **1 = phishing**, **0 = legitimate**. Exclude `Result`, `is_phishing`, `row_id`, and `feature_group` from X.
+- Keep identical predictor vectors together using `feature_group`; a group must never cross training and validation/test partitions. This also applies to single-attribute models: reuse the full-feature group assignments.
+- Do not silently drop repeated rows, remove conflicting labels, or overwrite them by majority vote. Any sensitivity analysis must be separately named and explained.
+- Fit encoding parameters, scaling, feature selection, imputation if introduced, and predictive PCA **only on training data**. Hyperparameter tuning must stay inside the training portion of each outer evaluation split.
+- Use common folds and agreed metric definitions. Select the primary metric based on the problem, not whichever metric makes a model look best. Do not select thresholds on outer evaluation labels.
+- Keep row identifiers with predictions and save per-fold results. Record seeds, parameters, package versions, and the command needed to reproduce each experiment.
+- Explain terminology and transformations. Include figures because they demonstrate findings; do not claim historical benchmark performance proves current real-world effectiveness.
+
+### GitHub collaboration
+
+The repository is public for reading and cloning. **Public visibility does not grant push access.** Teammates need collaborator access from the repository owner, or can work through a fork and pull request. The branch names below are agreed working names; they are not pre-created remote branches.
+
+```sh
+git clone https://github.com/Duvi-M/ida-final-phishing-group16.git
+cd ida-final-phishing-group16
+git switch -c YOUR_BRANCH
+# Work, run the relevant checks, then commit your files.
+git add PATH_TO_YOUR_FILES
+git commit -m "Describe the completed change"
+git push -u origin YOUR_BRANCH
+```
+
+Replace `YOUR_BRANCH` with your branch from the table and `PATH_TO_YOUR_FILES` with your actual files. If using a fork, clone/push to your fork instead. Open a pull request against `main` and ask another teammate to review it; avoid pushing directly to `main` for collaborative work. Do not commit credentials, virtual environments or unrelated personal/course files.
+
+Suggested locations for new work (create as needed):
+
+| Contribution | Location |
+|---|---|
+| Reproducible code | `scripts/` (optional exploratory notebooks in `notebooks/`) |
+| Shared fold assignments and evaluation specification | `results/splits/` and `docs/evaluation_protocol.md` |
+| EDA, PCA, single-attribute and complete-model results | `results/eda/`, `results/pca/`, `results/single_attribute/`, `results/models/` |
+| Figures | `figures/` with descriptive filenames |
+| Explanations for integration | `docs/` |
+| Final LaTeX report and slides | `report/` and `slides/` |
+
+**A contribution is ready for review when:** it runs from a fresh clone using documented dependencies, preserves the common data/evaluation rules, includes its generated results, and explains its findings in English. New model dependencies must be added to `requirements.txt` by the contributor introducing them.
+
 ## Current status: Stage 1 completed
 
 This repository currently contains a reproducible dataset audit, **not trained models or final performance claims**.
