@@ -1,0 +1,37 @@
+\section{Problem and data}
+We investigate whether the supplied characteristics distinguish phishing websites from legitimate ones in the UCI Phishing Websites benchmark. Such predictions could support suspicious-site review, but historical benchmark accuracy alone does not establish effectiveness on current websites. The dataset contains pre-extracted feature codes, not the original URLs needed to build a live scanner.
+
+The approved dataset has 11,055 observations and 30 categorical predictors: 22 binary and eight ternary. There are 6,157 legitimate records (55.69\%) and 4,898 phishing records (44.31\%). Original target code $-1$ is mapped to phishing=1 and $+1$ to legitimate=0, so positive-class metrics consistently concern threats. The target and all row/group identifiers are excluded from predictors. Source: Mohammad and McCluskey, UCI Phishing Websites, DOI: 10.24432/C51W2X (CC BY 4.0).
+
+No missing values, illegal category codes or constant predictors were found. There are only 5,785 distinct predictor vectors; 64 of these groups contain both labels, involving 357 records. Coarse feature codes can describe different websites identically, so these collisions do not establish annotation errors. We retain all rows and labels, and require identical full-feature vectors to remain together during validation.
+\begin{center}\includegraphics[width=\linewidth]{images/eda/data_overview.png}\end{center}
+The right panel counts records, not distinct vectors: 3,171 records have a vector occurring once, 7,527 belong to repeated groups with consistent labels, and 357 belong to conflicting groups. These categories sum to the full dataset.
+
+\section{Exploratory findings}
+Category frequencies are normalised within each class. To illustrate the largest observed differences, we use total variation distance,
+\[
+TV_j=\frac12\sum_{v\in V_j}\left|\widehat P(X_j=v\mid Y=0)-\widehat P(X_j=v\mid Y=1)\right|,
+\]
+where $V_j$ contains the categories of attribute $j$. Zero means identical distributions; one means no overlap. This is a descriptive comparison, not validated predictive performance or a feature-selection rule. All 30 attributes remain in the analysis.
+\begin{center}\includegraphics[width=\linewidth]{images/eda/key_attribute_distributions.png}\end{center}
+\texttt{SSLfinal\_State} has the largest TV (0.771), followed by \texttt{URL\_of\_Anchor} (0.657). Code $+1$ for the former occurs in 91.44\% of legitimate records but 14.31\% of phishing records. For the latter, code $-1$ occurs in 66.27\% of phishing records and 0.58\% of legitimate records. SSL state combines historical certificate properties; it is not simply HTTPS presence. Anchor features describe link destinations. These associations motivate testing individual attributes and combined models, without claiming that either rule guarantees safety.
+
+Predictor association is assessed using Cram\'er's $V=\sqrt{\chi^2/[n\min(r-1,c-1)]}$, where $r,c$ are category counts and $\chi^2$ compares observed counts with independence expectations. This categorical measure avoids assuming equal numerical spacing between codes. Values range from zero (no association) to one (strong association). We report descriptive values, not significance tests based on treating repeated records as independent.
+\begin{center}\includegraphics[width=\linewidth]{images/eda/predictor_associations.png}\end{center}
+The strongest pair is \texttt{Favicon}/\texttt{popUpWidnow} ($V=0.940$). This suggests overlapping information but does not prove that either feature can be removed without affecting prediction. Categorical association is also distinct from the linear dimension measured by PCA. Complete category frequencies and all 435 pairwise associations are retained in the reproducible results.
+
+\section{Motivated preparation}
+\begin{center}\small
+\begin{tabular}{p{39mm}p{110mm}}\toprule
+Decision & Reason \\\midrule
+No imputation or row removal & Every value is a valid source code. Zero is a category, not missing data; conflicting labels cannot be repaired without additional evidence.\\
+One-hot classifier inputs & Represent each category by a binary indicator, avoiding unjustified equal spacing between codes. Source-declared categories yield 68 indicators from the 30 attributes.\\
+Retain all indicator categories & Avoid an arbitrary reference category for penalised models. The resulting dependent columns are suitable for regularised prediction, not unregularised coefficient inference.\\
+No automatic indicator scaling & All indicators are 0/1; standardisation would amplify rare categories. Alternatives require training-only validation.\\
+No automatic balancing or feature engineering & Imbalance is modest, and raw measurements cannot be recovered from category codes. Assess any additional transformation empirically within training data.\\
+Fit complete pipelines within folds & Keep labels/identifiers out of inputs and keep identical feature groups together in outer and inner splits.\\\bottomrule
+\end{tabular}\end{center}
+
+The shared preprocessing module supplies unfitted encoders for full and single-attribute classifiers. The PCA exercise should state its representation explicitly: using the original 30 standardised codes makes an ordinal approximation, whereas using 68 indicators studies a different space with algebraic dependencies. Any PCA used for prediction must be fitted within training folds.
+
+\textbf{Evaluation boundary.} This exploratory analysis uses the full dataset, including labels. A later partition from this dataset is therefore not a completely untouched holdout. Retain the full feature set, agree the model candidates and metrics before experimentation, and use group-aware nested validation for tuning. This reduces algorithmic leakage but does not erase prior analyst exposure; an untouched external evaluation would require separate data.
