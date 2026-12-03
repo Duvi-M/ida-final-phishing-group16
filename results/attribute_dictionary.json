@@ -1,0 +1,584 @@
+[
+  {
+    "attribute": "having_IP_Address",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 3793,
+      "1": 7262
+    }
+  },
+  {
+    "attribute": "URL_Length",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "n_unique": 3,
+    "missing": 0,
+    "counts": {
+      "-1": 8960,
+      "0": 135,
+      "1": 1960
+    }
+  },
+  {
+    "attribute": "Shortining_Service",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1444,
+      "1": 9611
+    }
+  },
+  {
+    "attribute": "having_At_Symbol",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1655,
+      "1": 9400
+    }
+  },
+  {
+    "attribute": "double_slash_redirecting",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1429,
+      "1": 9626
+    }
+  },
+  {
+    "attribute": "Prefix_Suffix",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 9590,
+      "1": 1465
+    }
+  },
+  {
+    "attribute": "having_Sub_Domain",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "n_unique": 3,
+    "missing": 0,
+    "counts": {
+      "-1": 3363,
+      "0": 3622,
+      "1": 4070
+    }
+  },
+  {
+    "attribute": "SSLfinal_State",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "n_unique": 3,
+    "missing": 0,
+    "counts": {
+      "-1": 3557,
+      "0": 1167,
+      "1": 6331
+    }
+  },
+  {
+    "attribute": "Domain_registeration_length",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 7389,
+      "1": 3666
+    }
+  },
+  {
+    "attribute": "Favicon",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 2053,
+      "1": 9002
+    }
+  },
+  {
+    "attribute": "port",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1502,
+      "1": 9553
+    }
+  },
+  {
+    "attribute": "HTTPS_token",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1796,
+      "1": 9259
+    }
+  },
+  {
+    "attribute": "Request_URL",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 4495,
+      "1": 6560
+    }
+  },
+  {
+    "attribute": "URL_of_Anchor",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "n_unique": 3,
+    "missing": 0,
+    "counts": {
+      "-1": 3282,
+      "0": 5337,
+      "1": 2436
+    }
+  },
+  {
+    "attribute": "Links_in_tags",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "n_unique": 3,
+    "missing": 0,
+    "counts": {
+      "-1": 3956,
+      "0": 4449,
+      "1": 2650
+    }
+  },
+  {
+    "attribute": "SFH",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "n_unique": 3,
+    "missing": 0,
+    "counts": {
+      "-1": 8440,
+      "0": 761,
+      "1": 1854
+    }
+  },
+  {
+    "attribute": "Submitting_to_email",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 2014,
+      "1": 9041
+    }
+  },
+  {
+    "attribute": "Abnormal_URL",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1629,
+      "1": 9426
+    }
+  },
+  {
+    "attribute": "Redirect",
+    "role": "predictor",
+    "allowed_codes": [
+      0,
+      1
+    ],
+    "observed_codes": [
+      0,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "0": 9776,
+      "1": 1279
+    }
+  },
+  {
+    "attribute": "on_mouseover",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1315,
+      "1": 9740
+    }
+  },
+  {
+    "attribute": "RightClick",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 476,
+      "1": 10579
+    }
+  },
+  {
+    "attribute": "popUpWidnow",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 2137,
+      "1": 8918
+    }
+  },
+  {
+    "attribute": "Iframe",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1012,
+      "1": 10043
+    }
+  },
+  {
+    "attribute": "age_of_domain",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 5189,
+      "1": 5866
+    }
+  },
+  {
+    "attribute": "DNSRecord",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 3443,
+      "1": 7612
+    }
+  },
+  {
+    "attribute": "web_traffic",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "n_unique": 3,
+    "missing": 0,
+    "counts": {
+      "-1": 2655,
+      "0": 2569,
+      "1": 5831
+    }
+  },
+  {
+    "attribute": "Page_Rank",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 8201,
+      "1": 2854
+    }
+  },
+  {
+    "attribute": "Google_Index",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1539,
+      "1": 9516
+    }
+  },
+  {
+    "attribute": "Links_pointing_to_page",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      0,
+      1
+    ],
+    "n_unique": 3,
+    "missing": 0,
+    "counts": {
+      "-1": 548,
+      "0": 6156,
+      "1": 4351
+    }
+  },
+  {
+    "attribute": "Statistical_report",
+    "role": "predictor",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 1550,
+      "1": 9505
+    }
+  },
+  {
+    "attribute": "Result",
+    "role": "target",
+    "allowed_codes": [
+      -1,
+      1
+    ],
+    "observed_codes": [
+      -1,
+      1
+    ],
+    "n_unique": 2,
+    "missing": 0,
+    "counts": {
+      "-1": 4898,
+      "1": 6157
+    }
+  }
+]

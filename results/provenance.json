@@ -1,0 +1,22 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/327/phishing+websites",
+  "download": "https://archive.ics.uci.edu/static/public/327/phishing+websites.zip",
+  "retrieved": "2026-12-03",
+  "dataset_doi": "10.24432/C51W2X",
+  "license": "CC BY 4.0",
+  "selected_file": "Training Dataset.arff",
+  "excluded_file": ".old.arff (legacy variant; not combined)",
+  "sha256": {
+    ".old.arff": "18841a0b7f3bd1e63e2897dca7ae7e75c6ed9ebcc1d9925cbbb3964754c19b51",
+    "Phishing Websites Features.docx": "f6f9326f45659a7b5ef947fa744cec2c379dbea17de56d34436312407faca43c",
+    "Training Dataset.arff": "3bcf93b1612306537ee2737751f1bac185b2a77886ab376644c3bf0c7f7cb3e6",
+    "phishing_websites.zip": "514f582cb44cba17251baf1d59f64cddff16efa2b644d091ce8d2a1e8d492940",
+    "uci_metadata.json": "95c3a03b584e36286d50d7521c6f7244d9c9d1129cfb9fca6c16f76d82ce0722"
+  },
+  "versions": {
+    "python": "3.14.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1"
+  }
+}

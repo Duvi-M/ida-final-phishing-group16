@@ -1,0 +1,24 @@
+{
+  "n_rows": 11055,
+  "n_predictors": 30,
+  "missing_cells": 0,
+  "constant_predictors": [],
+  "class_counts_original": {
+    "-1": 4898,
+    "1": 6157
+  },
+  "target_mapping": {
+    "-1": "phishing; is_phishing=1",
+    "1": "legitimate; is_phishing=0"
+  },
+  "unique_feature_vectors": 5785,
+  "duplicate_full_rows_beyond_first": 5206,
+  "duplicate_feature_rows_beyond_first": 5270,
+  "rows_in_repeated_feature_groups": 7884,
+  "conflicting_feature_groups": 64,
+  "rows_in_conflicting_groups": 357,
+  "majority_baseline_accuracy": 0.5569425599276345,
+  "binary_predictors": 22,
+  "ternary_predictors": 8,
+  "data_changed": "No predictor values changed; all rows retained; metadata and explicit target mapping added."
+}
