@@ -6,7 +6,8 @@ Status: **draft, needs approval before anyone reports model scores.** No model h
 This document fixes *how* every predictive experiment in the project is evaluated, so that the
 single-attribute classifiers (Stage 4, Rushan) and the complete models (Stage 5, Brian) can be
 compared fairly. Code: `scripts/validation/`. Walkthrough with figures:
-`notebooks/brian_validation_protocol.ipynb`.
+`notebooks/brian_validation_protocol.ipynb`. Report section: `report/sections/brian_validation.tex`
+(included in `report/main.tex`).
 
 ## 1. Data, inputs and target
 
@@ -14,7 +15,8 @@ compared fairly. Code: `scripts/validation/`. Walkthrough with figures:
 - **X** = exactly the 30 original predictors. `row_id`, `Result`, `is_phishing`, `feature_group` are never inputs.
 - **y** = `is_phishing` (1 = phishing = positive class, 0 = legitimate).
 - All rows are kept, including repeated vectors and the 64 groups with conflicting labels.
-- Always load through `protocol.load_data()` so everyone uses the same columns in the same order.
+- Always load through `protocol.load_data()` so everyone uses the same columns in the same order. It wraps Duvan's Stage 2 loader (`src/preprocessing.load_data`), which also validates every code against the ARFF schema and the target mapping.
+- **Shared encoding (agreed in Stage 2, `docs/stage_2_eda.md`):** one-hot indicators for all 30 attributes with the declared ARFF categories (68 columns), no reference category dropped, no scaling. Use `make_pipeline(estimator)` (or `make_pipeline(estimator, features=[name])` for single-attribute models), re-exported by `protocol.py`. Hyperparameters are then prefixed `model__`. A method that uses another representation must label and justify it.
 
 ## 2. Why the split must be group-aware
 
@@ -107,7 +109,7 @@ recall 0, accuracy ≈ 55.7%). Every model must be compared against it.
 ## 6. Rules for experiments that use these folds
 
 1. Load data with `load_data()` and folds with `load_folds()`; iterate with `outer_splits()`.
-2. Fit **everything** learned from data (scaling, one-hot encoding categories, feature selection, PCA, hyperparameters) inside the outer training portion only, e.g. in an sklearn `Pipeline`.
+2. Fit **everything** learned from data (encoding, any scaling, feature selection, PCA, hyperparameters) inside the outer training portion only, by wrapping the model in `make_pipeline`.
 3. Tune with `GridSearchCV(..., cv=inner_splits(folds, k), scoring="roc_auc")` on `X.iloc[train]`; never pass the outer test rows.
 4. Single-attribute models reuse the same full-feature folds; they must not regroup by the single column.
 5. Save, per experiment: per-fold metrics (`compute_metrics` output + fold id), out-of-fold predictions with `row_id`, `outer_fold`, `y_true`, `p_phishing`, `y_pred`, chosen hyperparameters per fold, seeds, package versions and the command used.
@@ -118,8 +120,10 @@ Minimal usage:
 
 ```python
 import sys; sys.path.insert(0, "scripts/validation")
-from protocol import load_data, load_folds, outer_splits, inner_splits, compute_metrics
+from protocol import load_data, load_folds, outer_splits, inner_splits, compute_metrics, make_pipeline
 df, X, y, groups = load_data(); folds = load_folds()
+pipeline = make_pipeline(LogisticRegression(max_iter=2000))   # shared one-hot encoding + model
+grid = {"model__C": [0.01, 0.1, 1, 10]}
 for k, train, test in outer_splits(folds):
     search = GridSearchCV(pipeline, grid, cv=inner_splits(folds, k), scoring="roc_auc")
     search.fit(X.iloc[train], y[train])
@@ -142,9 +146,10 @@ Versions used: Python 3.11, numpy 2.4.6, pandas 3.0.6, scikit-learn 1.9.1 (recor
 - Grouping only removes **exact** duplicates; near-identical vectors (differing in one code) can still cross folds. There are no domains or timestamps to support stricter or chronological splits.
 - Cross-validation on a historical benchmark estimates performance on data like this benchmark, not on today's phishing campaigns.
 - The 64 conflicting-label groups put a ceiling on achievable accuracy; they are kept, not repaired.
+- Stage 2 EDA inspected the full labelled dataset, so the outer folds are **not an untouched holdout**. Nested CV prevents leakage through tuning, not through earlier analyst exposure. To limit adaptive choices, model candidates, search ranges and metrics are fixed before any model is evaluated, and this is disclosed in the report.
 
 ## Questions for reviewers
 
 1. Agree on ROC AUC as the primary metric (alternative considered: MCC or F1 at threshold 0.5, rejected because they depend on an unknown operating threshold)?
 2. Agree on 5 × 5 nested CV (alternative: repeated outer CV, more runtime for little extra information)?
-3. Duvan: which encoding should be shared (raw −1/0/1 codes vs one-hot for the 8 ternary attributes)? It will be fitted inside the pipeline either way.
+3. ~~Which encoding should be shared?~~ **Resolved:** Duvan's one-hot `make_pipeline` from Stage 2 (PR #1).

@@ -4,13 +4,18 @@ Import this module instead of re-implementing data loading, fold handling or met
 single-attribute models (Rushan) and complete models (Brian) are evaluated identically:
 
     import sys; sys.path.insert(0, "scripts/validation")
-    from protocol import load_data, load_folds, outer_splits, inner_splits, compute_metrics
+    from protocol import (load_data, load_folds, outer_splits, inner_splits,
+                          compute_metrics, make_pipeline)
+
+Data loading and the shared one-hot encoding come from Duvan's `src/preprocessing.py`
+(Stage 2) and are re-exported here, so there is one loader and one encoding for everybody.
 
 All constants below are part of the agreed protocol. Changing any of them changes the folds and
 invalidates comparisons with results already produced: discuss in a pull request first.
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +35,11 @@ from sklearn.metrics import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.preprocessing import load_data as _load_shared  # noqa: E402  (Stage 2 loader, validates codes/target)
+from src.preprocessing import make_pipeline, make_preprocessor  # noqa: E402,F401  re-exported shared encoding
+
 DATA_PATH = ROOT / "data/processed/phishing_audited.csv"
 FOLDS_PATH = ROOT / "results/validation/folds.csv"
 
@@ -42,17 +52,21 @@ PRIMARY_METRIC = "roc_auc"
 
 TARGET = "is_phishing"   # 1 = phishing (positive class), 0 = legitimate
 GROUP = "feature_group"  # identical predictor vectors share a group; a group never crosses partitions
-NON_FEATURES = ["row_id", "Result", "is_phishing", "feature_group"]
 
 
 # ---- Data ---------------------------------------------------------------------------------------
 def load_data(path: Path = DATA_PATH):
-    """Return (df, X, y, groups). X holds exactly the 30 original predictors, in file order."""
-    df = pd.read_csv(path)
-    features = [c for c in df.columns if c not in NON_FEATURES]
-    assert len(features) == 30, f"expected 30 predictors, found {len(features)}"
-    assert df["row_id"].tolist() == list(range(1, len(df) + 1)), "row_id must be 1..n in file order"
-    return df, df[features], df[TARGET].to_numpy(), df[GROUP].to_numpy()
+    """Return (df, X, y, groups) via the shared Stage 2 loader.
+
+    X: DataFrame with exactly the 30 original predictors (schema order).
+    y, groups: NumPy arrays aligned with X (positional indices from outer_splits apply to all).
+    df: row_id, the 30 predictors, is_phishing and feature_group, for saving predictions.
+    """
+    X, y, groups, row_ids = _load_shared(path)
+    assert X.shape[1] == 30, f"expected 30 predictors, found {X.shape[1]}"
+    assert row_ids.tolist() == list(range(1, len(X) + 1)), "row_id must be 1..n in file order"
+    df = pd.concat([row_ids, X, y, groups], axis=1)
+    return df, X, y.to_numpy(), groups.to_numpy()
 
 
 def load_folds(path: Path = FOLDS_PATH) -> pd.DataFrame:

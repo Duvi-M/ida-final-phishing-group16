@@ -1,6 +1,6 @@
 % Stage 4 -- Shared validation protocol (Brian Ariel Minta Gomez)
 % Independent section: \input{sections/brian_validation} from the main report.
-% Needs \usepackage{graphicx,amsmath} and \graphicspath{{../figures/}} in the main file.
+% Needs \usepackage{graphicx,amsmath}. Figure copy lives in report/images/validation/ (written by the notebook).
 % Numbers come from results/validation/*.json|csv; regenerate them before final integration.
 
 \section{Evaluation protocol}
@@ -9,7 +9,9 @@
 \paragraph{Data and target.}
 All predictive experiments use the 11{,}055 audited records with the 30 original predictors as
 inputs and $y=1$ for phishing, $y=0$ for legitimate. Identifiers, the original label and the group
-identifier are never used as inputs. No rows are removed or relabelled.
+identifier are never used as inputs. No rows are removed or relabelled. Every model is fitted as a
+pipeline whose first step is the shared one-hot encoding of the 30 categorical attributes
+(68 indicators; see \emph{Motivated preparation}), fitted inside each training partition.
 
 \paragraph{Why grouped splits.}
 Only 5{,}785 of the predictor vectors are distinct. Under an ordinary stratified five-fold split,
@@ -21,7 +23,7 @@ website.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.55\linewidth]{validation_leakage_naive_vs_grouped.png}
+  \includegraphics[width=0.55\linewidth]{images/validation/validation_leakage_naive_vs_grouped.png}
   \caption{Share of evaluation records whose exact predictor vector also occurs in the training
   data, averaged over five folds: ordinary stratified split versus the group-aware split used here.}
   \label{fig:validation-leakage}
@@ -63,4 +65,7 @@ reference baseline.
 \paragraph{Limitations.}
 Grouping removes only exact duplicates; near-identical vectors may still cross folds, and without
 domains or timestamps no chronological split is possible. Cross-validated scores describe this
-historical benchmark, not current phishing campaigns.
+historical benchmark, not current phishing campaigns. Finally, the exploratory analysis inspected the
+full labelled dataset, so the outer folds are not an untouched holdout: nested validation prevents
+leakage through tuning, but not through earlier analyst exposure. To limit this, model candidates,
+search ranges and metrics are fixed before any model is evaluated.
