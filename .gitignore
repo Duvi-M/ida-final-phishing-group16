@@ -1,7 +1,25 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
-.DS_Store
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+env/
 .env
 .env.*
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Temporary files
+*.log
+.DS_Store
+
+# Model artifacts
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth

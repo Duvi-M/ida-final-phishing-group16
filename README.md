@@ -89,6 +89,8 @@ The project asks whether the 30 supplied website characteristics can distinguish
 
 Repeated vectors need not represent the same original website: the released features are coarse codes and contain no domain identifiers. Nevertheless, keeping identical vectors together in evaluation is a conservative safeguard against overlap. The original rows are retained; conflicting labels are neither relabelled nor silently deleted.
 
+**Stage 4 shared validation protocol (draft for review):** [docs/validation_protocol.md](docs/validation_protocol.md), folds in `results/validation/folds.csv`, shared helpers in `scripts/validation/protocol.py`, walkthrough in `notebooks/brian_validation_protocol.ipynb`. Reproduce with `python scripts/validation/create_folds.py && python scripts/validation/validate_folds.py`.
+
 See [Stage 1 findings and decisions](docs/stage_1_audit.md), [problem and project plan](docs/project_plan.md), and [sources](docs/sources.md).
 
 ## Reproduce Stage 1

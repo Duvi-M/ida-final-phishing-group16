@@ -1,0 +1,16 @@
+{
+  "method": "sklearn.model_selection.StratifiedGroupKFold (outer and nested inner)",
+  "seed_outer": 20261206,
+  "seed_inner": "20261206 + outer fold index",
+  "n_outer": 5,
+  "n_inner": 5,
+  "stratify_on": "is_phishing",
+  "group_on": "feature_group (identical 30-predictor vectors)",
+  "command": "python scripts/validation/create_folds.py",
+  "versions": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  }
+}

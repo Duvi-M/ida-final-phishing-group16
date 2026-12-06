@@ -1,0 +1,66 @@
+% Stage 4 -- Shared validation protocol (Brian Ariel Minta Gomez)
+% Independent section: \input{sections/brian_validation} from the main report.
+% Needs \usepackage{graphicx,amsmath} and \graphicspath{{../figures/}} in the main file.
+% Numbers come from results/validation/*.json|csv; regenerate them before final integration.
+
+\section{Evaluation protocol}
+\label{sec:validation}
+
+\paragraph{Data and target.}
+All predictive experiments use the 11{,}055 audited records with the 30 original predictors as
+inputs and $y=1$ for phishing, $y=0$ for legitimate. Identifiers, the original label and the group
+identifier are never used as inputs. No rows are removed or relabelled.
+
+\paragraph{Why grouped splits.}
+Only 5{,}785 of the predictor vectors are distinct. Under an ordinary stratified five-fold split,
+about 65\% of evaluation records would have an identical predictor vector in the training data,
+so a model could appear accurate simply by memorising vectors. We therefore treat each distinct
+predictor vector (\texttt{feature\_group}) as an indivisible unit: all copies of a vector are either in
+training or in evaluation. This is conservative, since identical vectors need not come from the same
+website.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.55\linewidth]{validation_leakage_naive_vs_grouped.png}
+  \caption{Share of evaluation records whose exact predictor vector also occurs in the training
+  data, averaged over five folds: ordinary stratified split versus the group-aware split used here.}
+  \label{fig:validation-leakage}
+\end{figure}
+
+\paragraph{Nested, stratified, grouped cross-validation.}
+We use \texttt{StratifiedGroupKFold} from scikit-learn with five outer folds (fixed seed) to estimate
+and compare performance. Inside each outer training portion, a further five-fold grouped and
+stratified split is used only for hyperparameter tuning, so evaluation records never influence model
+choice. Each outer fold contains about 2{,}210 records and 1{,}150 groups, with phishing shares between
+44.29\% and 44.32\% (overall 44.31\%). The fold assignment of every record is saved and reused by all
+experiments, including the single-attribute classifiers, so all models are compared on identical
+partitions.
+
+\paragraph{Leakage checks.}
+An independent script verifies that (i) no group and no identical predictor vector occurs in both
+training and evaluation, for the outer split and all five inner splits; (ii) every fold contains
+both classes and has a phishing share within two percentage points of the overall share; (iii) the
+64 groups with conflicting labels stay within a single fold; (iv) evaluation records never receive an
+inner tuning fold; and (v) regenerating the folds from the recorded seed reproduces them exactly.
+All checks pass.
+
+\paragraph{Metrics.}
+The positive class is phishing. The primary metric is the area under the ROC curve (ROC AUC),
+\[
+  \mathrm{AUC} = P\big(s(x^{+}) > s(x^{-})\big),
+\]
+the probability that a randomly chosen phishing record receives a higher suspicion score than a
+randomly chosen legitimate one. We choose it because the intended use is ranking sites for review,
+the acceptable false-alarm rate is unknown, and AUC does not depend on a decision threshold. It is
+also the tuning criterion. As secondary measures we report average precision, and at a fixed
+threshold of 0.5: recall $=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$ (phishing detected),
+false positive rate $=\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$ (false alarms), precision, $F_1$,
+Matthews correlation coefficient, balanced accuracy, accuracy, Brier score and confusion matrices.
+Thresholds are never selected using evaluation labels. Results are reported as mean $\pm$ standard
+deviation over the five outer folds; a constant predictor (AUC $=0.5$, accuracy $55.7\%$) is the
+reference baseline.
+
+\paragraph{Limitations.}
+Grouping removes only exact duplicates; near-identical vectors may still cross folds, and without
+domains or timestamps no chronological split is possible. Cross-validated scores describe this
+historical benchmark, not current phishing campaigns.
