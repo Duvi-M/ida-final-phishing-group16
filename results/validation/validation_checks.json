@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "n_rows": 11055,
+  "n_groups": 5785,
+  "n_conflicting_groups_kept_intact": 64,
+  "reproducible_from_seed": true,
+  "tolerances": {
+    "phishing_share": 0.02,
+    "relative_size": 0.1
+  },
+  "partitions": [
+    {
+      "partition": "outer",
+      "groups_disjoint": true,
+      "vectors_disjoint": true,
+      "max_phishing_share_deviation": 0.00013,
+      "max_relative_size_deviation": 0.00136
+    },
+    {
+      "partition": "inner_o1",
+      "groups_disjoint": true,
+      "vectors_disjoint": true,
+      "max_phishing_share_deviation": 0.00041,
+      "max_relative_size_deviation": 0.00147
+    },
+    {
+      "partition": "inner_o2",
+      "groups_disjoint": true,
+      "vectors_disjoint": true,
+      "max_phishing_share_deviation": 0.00052,
+      "max_relative_size_deviation": 0.00215
+    },
+    {
+      "partition": "inner_o3",
+      "groups_disjoint": true,
+      "vectors_disjoint": true,
+      "max_phishing_share_deviation": 0.00036,
+      "max_relative_size_deviation": 0.0017
+    },
+    {
+      "partition": "inner_o4",
+      "groups_disjoint": true,
+      "vectors_disjoint": true,
+      "max_phishing_share_deviation": 0.00045,
+      "max_relative_size_deviation": 0.00124
+    },
+    {
+      "partition": "inner_o5",
+      "groups_disjoint": true,
+      "vectors_disjoint": true,
+      "max_phishing_share_deviation": 0.00029,
+      "max_relative_size_deviation": 0.00271
+    }
+  ]
+}
