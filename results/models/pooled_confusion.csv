@@ -1,0 +1,6 @@
+model,tp,fp,tn,fn
+gradient_boosting,4687,254,5903,211
+random_forest,4642,251,5906,256
+logistic_regression,4504,288,5869,394
+decision_tree,4495,366,5791,403
+baseline_prior,0,0,6157,4898

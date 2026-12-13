@@ -1,0 +1,63 @@
+% Stage 5 -- Tuning and comparison of complete models (Brian Ariel Minta Gomez)
+% \input{sections/brian_models} after sections/brian_validation. Needs booktabs, graphicx.
+% Numbers from results/models/{summary,paired_auc,pooled_confusion}.csv (python scripts/models/run_models.py);
+% figures written by notebooks/brian_model_comparison.ipynb into report/images/models/.
+
+\section{Complete models}
+\label{sec:models}
+
+\paragraph{Candidates and tuning.}
+We compare four classifiers that use all 30 attributes through the shared one-hot encoding:
+L2-regularised logistic regression (a linear score), a single decision tree, a random forest
+(300 trees) and histogram gradient boosting. The constant-predictor baseline is included for reference.
+Each model is tuned by grid search inside every outer training portion, using the saved grouped inner
+folds with ROC AUC as the criterion. The grids are $C\in\{0.01,\dots,30\}$ (8 values) for the logistic
+regression; depth $\in\{4,\dots,16,\text{none}\}$ and minimum leaf size $\in\{1,5,20\}$ for the tree;
+features per split $\in\{\sqrt{p},0.3p,0.5p\}$ and leaf size $\in\{1,3,10\}$ for the forest; and learning rate
+$\in\{0.03,0.1,0.3\}$, iterations $\in\{100,300\}$ and leaves $\in\{15,31\}$ for boosting. All grids were
+fixed before any evaluation. Boosting's built-in early stopping is disabled because its random validation
+split would ignore the duplicate groups. The refitted best model scores the held-out outer fold once.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccccc}\toprule
+Model & ROC AUC & Recall & FPR & Precision & MCC & Accuracy\\\midrule
+Gradient boosting   & \textbf{0.9937} $\pm$ 0.0025 & 0.957 & 0.041 & 0.949 & 0.915 & 0.958\\
+Random forest       & 0.9927 $\pm$ 0.0028 & 0.948 & 0.041 & 0.949 & 0.907 & 0.954\\
+Logistic regression & 0.9860 $\pm$ 0.0044 & 0.920 & 0.047 & 0.940 & 0.875 & 0.938\\
+Decision tree       & 0.9800 $\pm$ 0.0058 & 0.918 & 0.060 & 0.925 & 0.859 & 0.930\\
+Baseline (prior)    & 0.5000 & 0 & 0 & -- & 0 & 0.557\\\bottomrule
+\end{tabular}
+\caption{Outer five-fold results (mean $\pm$ SD for the primary metric; means otherwise). Threshold
+metrics use $P(\text{phishing})\ge 0.5$. Recall is the share of phishing records detected; FPR is the
+share of legitimate records flagged.}
+\label{tab:models}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.49\linewidth]{images/models/model_auc_by_fold.png}\hfill
+  \includegraphics[width=0.49\linewidth]{images/models/model_roc_curves.png}
+  \caption{Left: ROC AUC on each of the five shared outer folds. Right: ROC curves of the pooled
+  out-of-fold predictions, with a zoom into false positive rates below 10\%.}
+  \label{fig:models}
+\end{figure}
+
+\paragraph{Results.}
+All models are far above the baseline (Table~\ref{tab:models}). Because every model is evaluated on the same folds, we
+compare them fold by fold. Gradient boosting has the highest AUC in all five folds, but its lead over the
+random forest is only $0.0010\pm0.0009$, much smaller than the fold-to-fold spread of either model. We
+therefore regard the two ensembles as practically tied. Both clearly outperform logistic regression
+($-0.0077\pm0.0025$) and the single tree ($-0.0137\pm0.0043$), which are worse in every fold. Averaging
+many trees and modelling interactions between attributes therefore help beyond a linear score. Pooled
+over all records at threshold 0.5, the two ensembles make the same number of false alarms (254 and 251 of 6{,}157
+legitimate records). Boosting misses fewer phishing records (211 vs 256 of 4{,}898). Logistic regression (394) and the
+tree (403) miss almost twice as many. The forest chose the same hyperparameters in every fold. The tree's
+depth varied between 6 and 12, reflecting its higher variance. The mean inner (tuning) AUC differs from the outer AUC by
+less than 0.001 for every model, so nested tuning produced no visible optimism.
+
+\paragraph{Caveats.}
+The chosen settings of both ensembles lie at the edge of their grids, so slightly better settings
+may exist. The differences between the ensembles are too small to change any conclusion. The 0.5 threshold is not adapted to any review capacity. Part of the remaining
+error cannot be removed, because 357 records share predictor vectors with records of the other class. All scores
+describe this historical benchmark (Section~\ref{sec:validation}), not current websites.

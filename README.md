@@ -69,7 +69,7 @@ Suggested locations for new work (create as needed):
 
 ## Current status: Stages 1 and 2 completed
 
-This repository contains the dataset audit and Duvan's completed exploratory analysis/preprocessing contribution. **No trained models or final performance claims yet.**
+This repository contains the dataset audit and Duvan's completed exploratory analysis/preprocessing contribution. Stage 4 (validation protocol) and Stage 5 (complete-model comparison) by Brian are also included; PCA, single-attribute models and the final recommendation are pending.
 
 **Teammates: start with [Stage 2 handoff](docs/team_handoff.md) and [EDA findings and decisions](docs/stage_2_eda.md).** Rushan can start PCA now; predictive comparisons depend on Brian's shared folds and metric protocol. Final report integration waits for both contributions.
 
@@ -104,6 +104,8 @@ Repeated vectors need not represent the same original website: the released feat
 
 **Stage 4 shared validation protocol (draft for review):** [docs/validation_protocol.md](docs/validation_protocol.md), folds in `results/validation/folds.csv`, shared helpers in `scripts/validation/protocol.py`, walkthrough in `notebooks/brian_validation_protocol.ipynb`, report section in `report/sections/brian_validation.tex`. Reproduce with `python scripts/validation/create_folds.py && python scripts/validation/validate_folds.py`.
 
+**Stage 5 complete-model comparison:** [docs/model_comparison.md](docs/model_comparison.md). Four tuned models were compared on the shared nested grouped folds. Gradient boosting has ROC AUC 0.9937 ± 0.0025 and the random forest 0.9927 ± 0.0028 (practically tied); logistic regression has 0.9860 and the decision tree 0.9800 (baseline 0.5). Results are in `results/models/`, the walkthrough is `notebooks/brian_model_comparison.ipynb` and the report section is `report/sections/brian_models.tex`. Reproduce with `python scripts/models/run_models.py`.
+
 See [Stage 1 findings and decisions](docs/stage_1_audit.md), [problem and project plan](docs/project_plan.md), and [sources](docs/sources.md).
 
 ## Reproduce Stage 1
@@ -129,7 +131,7 @@ The download script reuses the archived original data and checks its recorded ha
 - `docs/`: scope, decisions and official feature-document text extraction (including formula text; consult original DOCX for layout).
 - `scripts/`: reproducible download and audit.
 
-**Model inputs must use only the 30 original predictor columns.** Exclude `Result`, `is_phishing`, `row_id` and `feature_group`. The positive class is phishing (`is_phishing=1`). No imputation, scaling, PCA, resampling, model fitting or hyperparameter search has yet been performed.
+**Model inputs must use only the 30 original predictor columns.** Exclude `Result`, `is_phishing`, `row_id` and `feature_group`. The positive class is phishing (`is_phishing=1`). The processed CSV itself involves no imputation, scaling, PCA or resampling; all model fitting happens inside the validation folds.
 
 ## Deliverables
 
