@@ -29,6 +29,8 @@ We rank attributes by mean outer-fold ROC AUC and report the sample standard dev
 
 Seventeen single-attribute models flagged no records at 0.5. For example, `Prefix_Suffix` had mean ROC AUC 0.619 and zero recall at that threshold. A feature can rank phishing above legitimate records while assigning both low predicted probabilities. The full-data EDA had already inspected labels, so these outer folds should be interpreted as a grouped benchmark comparison. The source codes and error rates describe this historical dataset.
 
+The [exploratory low-false-positive comparison](low_fpr_rules.md) tests whether combining the two strongest clues improves detection under a tight false-alarm budget.
+
 ## Reproduce
 
 Install the pinned dependencies in `requirements.txt` and run from the repository root.
