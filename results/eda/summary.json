@@ -1,0 +1,117 @@
+{
+  "scope": "Full dataset descriptive EDA; not held-out evaluation or feature selection",
+  "class_counts": {
+    "Legitimate": 6157,
+    "Phishing": 4898
+  },
+  "record_overlap_counts": {
+    "unique_vectors": 3171,
+    "repeated_same_label": 7527,
+    "conflicting_labels": 357
+  },
+  "largest_distribution_differences": [
+    {
+      "attribute": "SSLfinal_State",
+      "total_variation": 0.7712867260673861
+    },
+    {
+      "attribute": "URL_of_Anchor",
+      "total_variation": 0.6568724739269369
+    },
+    {
+      "attribute": "web_traffic",
+      "total_variation": 0.39461347364090027
+    },
+    {
+      "attribute": "having_Sub_Domain",
+      "total_variation": 0.3641050203093903
+    },
+    {
+      "attribute": "Request_URL",
+      "total_variation": 0.25054277639018696
+    },
+    {
+      "attribute": "Prefix_Suffix",
+      "total_variation": 0.237940555465324
+    }
+  ],
+  "strongest_predictor_associations": [
+    {
+      "attribute_a": "Favicon",
+      "attribute_b": "popUpWidnow",
+      "cramers_v": 0.9396329249822869
+    },
+    {
+      "attribute_a": "Shortining_Service",
+      "attribute_b": "double_slash_redirecting",
+      "cramers_v": 0.842795622405364
+    },
+    {
+      "attribute_a": "Favicon",
+      "attribute_b": "port",
+      "cramers_v": 0.8038335605408594
+    },
+    {
+      "attribute_a": "port",
+      "attribute_b": "Submitting_to_email",
+      "cramers_v": 0.7990881592665696
+    },
+    {
+      "attribute_a": "double_slash_redirecting",
+      "attribute_b": "HTTPS_token",
+      "cramers_v": 0.7607993984925652
+    },
+    {
+      "attribute_a": "Shortining_Service",
+      "attribute_b": "HTTPS_token",
+      "cramers_v": 0.7578377011863643
+    },
+    {
+      "attribute_a": "port",
+      "attribute_b": "popUpWidnow",
+      "cramers_v": 0.7485171730824872
+    },
+    {
+      "attribute_a": "Shortining_Service",
+      "attribute_b": "Abnormal_URL",
+      "cramers_v": 0.7392895720500685
+    }
+  ],
+  "retained_predictors": [
+    "having_IP_Address",
+    "URL_Length",
+    "Shortining_Service",
+    "having_At_Symbol",
+    "double_slash_redirecting",
+    "Prefix_Suffix",
+    "having_Sub_Domain",
+    "SSLfinal_State",
+    "Domain_registeration_length",
+    "Favicon",
+    "port",
+    "HTTPS_token",
+    "Request_URL",
+    "URL_of_Anchor",
+    "Links_in_tags",
+    "SFH",
+    "Submitting_to_email",
+    "Abnormal_URL",
+    "Redirect",
+    "on_mouseover",
+    "RightClick",
+    "popUpWidnow",
+    "Iframe",
+    "age_of_domain",
+    "DNSRecord",
+    "web_traffic",
+    "Page_Rank",
+    "Google_Index",
+    "Links_pointing_to_page",
+    "Statistical_report"
+  ],
+  "one_hot_columns": 68,
+  "preprocessing": "All predictors retained; one-hot categories from ARFF; no imputation, scaling, balancing or engineered features; fit inside training folds",
+  "versions": {
+    "matplotlib": "3.10.9"
+  }
+}

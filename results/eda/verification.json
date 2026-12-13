@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": [
+    "all class-conditional frequencies reconciled",
+    "TV checked via category subsets",
+    "raw files unchanged",
+    "metadata excluded from predictors",
+    "train-only encoder transforms disjoint groups into 68 binary columns",
+    "single-attribute encoder supported",
+    "overlap, target selection and invalid-category guards work"
+  ],
+  "note": "Synthetic partition is for software testing, not model evaluation."
+}
