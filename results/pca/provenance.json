@@ -1,0 +1,53 @@
+{
+  "command": "python scripts/pca.py",
+  "data": "data/processed/phishing_audited.csv",
+  "sha256": "13344ba9689f550c9c08847602e0c343d51aa08c8e7c2a6ad4b0c9b26c81e39b",
+  "rows": 11055,
+  "distinct_vectors": 5785,
+  "group_bootstrap": {
+    "resamples": 300,
+    "seed": 20261213,
+    "unit": "feature_group",
+    "groups_drawn_per_resample": 5785,
+    "representation": "standardized"
+  },
+  "predictors": [
+    "having_IP_Address",
+    "URL_Length",
+    "Shortining_Service",
+    "having_At_Symbol",
+    "double_slash_redirecting",
+    "Prefix_Suffix",
+    "having_Sub_Domain",
+    "SSLfinal_State",
+    "Domain_registeration_length",
+    "Favicon",
+    "port",
+    "HTTPS_token",
+    "Request_URL",
+    "URL_of_Anchor",
+    "Links_in_tags",
+    "SFH",
+    "Submitting_to_email",
+    "Abnormal_URL",
+    "Redirect",
+    "on_mouseover",
+    "RightClick",
+    "popUpWidnow",
+    "Iframe",
+    "age_of_domain",
+    "DNSRecord",
+    "web_traffic",
+    "Page_Rank",
+    "Google_Index",
+    "Links_pointing_to_page",
+    "Statistical_report"
+  ],
+  "versions": {
+    "python": "3.14.5",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1"
+  }
+}

@@ -1,0 +1,59 @@
+\section{Linear dimension by principal component analysis}
+\label{sec:pca}
+
+We applied principal component analysis (PCA) to the 30 original attribute
+codes for all 11,055 records. Correlation PCA centers each column and scales it
+to unit variance so that attributes with more variable codes do not start with
+greater weight. We also computed PCA on the covariance matrix of the centered
+codes to check the effect of scaling.
+
+Let $p_i=\lambda_i/\sum_{j=1}^{m}\lambda_j$ be the fraction of total variance
+explained by the $i$th component, with eigenvalues in descending order and
+$m=30$. We applied the three rules from E. Mirkes, \emph{Data Mining},
+Lecture 4-3 (2026), slide~36. Kaiser keeps components with $p_i>1/m$.
+Broken stick compares $p_i$ with $b_i=\frac{1}{m}\sum_{j=i}^{m}1/j$, the expected
+share of the $i$th largest piece of a randomly split unit stick. It keeps the
+leading components before the first $p_i<b_i$. The condition-number rule with
+constant~10 keeps components with $p_i\ge p_1/10$.
+
+\begin{table}[htbp]
+\centering
+\caption{Retained components (PCs) and their cumulative share of total variance.}
+\label{tab:pca-dimension}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Standardized} & \multicolumn{2}{c}{Centered only} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rule & PCs & Variance & PCs & Variance \\
+\midrule
+Kaiser & 9 & 65.16\% & 9 & 68.80\% \\
+Broken stick & 3 & 40.17\% & 3 & 38.35\% \\
+Condition number (10) & 18 & 88.86\% & 18 & 91.04\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{images/pca/dimension_estimates.png}
+\caption{Standardized PCA spectrum and cumulative variance at the three retained
+dimensions. The first broken-stick crossing occurs at PC~4.}
+\label{fig:pca-spectrum}
+\end{figure}
+
+The standardized estimates range from 3 to 18 components
+(Table~\ref{tab:pca-dimension} and Figure~\ref{fig:pca-spectrum}).
+PC~4 explains 5.27\% of variance, below its broken-stick expectation of 7.21\%.
+The other two rules retain 9 and 18 components because they use lower, fixed
+thresholds. Centering alone yields the same counts with different variance shares.
+
+Giving each of the 5,785 distinct predictor vectors equal weight also gave
+counts of 3, 9 and 18. In 300 bootstrap resamples of the predictor groups, we
+kept all records from each sampled group and recomputed standardized PCA.
+Broken stick and Kaiser retained 3 and 9 components in every resample.
+The condition-number rule retained 18 in 290 resamples and 17 in the other 10.
+
+The binary and ternary codes are treated as numeric for this calculation, so
+the estimates depend on the chosen category representation. PCA describes
+variation in the predictors. Whether any retained dimension preserves
+predictive performance would require a separate evaluation.

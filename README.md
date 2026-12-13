@@ -67,11 +67,15 @@ Suggested locations for new work (create as needed):
 
 **A contribution is ready for review when:** it runs from a fresh clone using documented dependencies, preserves the common data/evaluation rules, includes its generated results, and explains its findings in English. New model dependencies must be added to `requirements.txt` by the contributor introducing them.
 
-## Current status: Stages 1 and 2 completed
+## Current status
 
-This repository contains the dataset audit and Duvan's completed exploratory analysis/preprocessing contribution. Stage 4 (validation protocol) and Stage 5 (complete-model comparison) by Brian are also included; PCA, single-attribute models and the final recommendation are pending.
+The dataset audit and exploratory analysis are complete. This integration
+branch brings together the PCA analysis, the shared validation protocol, the
+single-attribute experiments, and the complete-model comparison. The predictive
+results are provisional while the team reviews the validation protocol.
 
-**Teammates: start with [Stage 2 handoff](docs/team_handoff.md) and [EDA findings and decisions](docs/stage_2_eda.md).** Rushan can start PCA now; predictive comparisons depend on Brian's shared folds and metric protocol. Final report integration waits for both contributions.
+Start with the [plain-English overview of Stages 3 and 4](WORK_OVERVIEW.md),
+the [Stage 2 handoff](docs/team_handoff.md), or the [EDA findings](docs/stage_2_eda.md).
 
 To regenerate Stage 2:
 
@@ -82,7 +86,7 @@ python scripts/verify_stage2.py
 
 ![Stage 2 overview](figures/eda/data_overview.png)
 
-Shared unfitted preprocessing factories are in `src/preprocessing.py`; English LaTeX integration sources are in `report/`. The report is explicitly incomplete until the team adds PCA, single-attribute classifiers and complete-model results.
+Shared unfitted preprocessing factories are in `src/preprocessing.py`; English LaTeX integration sources are in `report/`. The report draft integrates the data audit, exploration, PCA, shared validation and both model comparisons. The team recommendation is pending.
 
 The project asks whether the 30 supplied website characteristics can distinguish phishing from legitimate sites in the UCI benchmark. The intended application is supporting suspicious-site review; deployment usefulness must be assessed separately from historical benchmark accuracy. These records are already encoded feature vectors, not raw URLs for a live scanner.
 
@@ -103,6 +107,10 @@ The project asks whether the 30 supplied website characteristics can distinguish
 Repeated vectors need not represent the same original website: the released features are coarse codes and contain no domain identifiers. Nevertheless, keeping identical vectors together in evaluation is a conservative safeguard against overlap. The original rows are retained; conflicting labels are neither relabelled nor silently deleted.
 
 **Stage 4 shared validation protocol (draft for review):** [docs/validation_protocol.md](docs/validation_protocol.md), folds in `results/validation/folds.csv`, shared helpers in `scripts/validation/protocol.py`, walkthrough in `notebooks/brian_validation_protocol.ipynb`, report section in `report/sections/brian_validation.tex`. Reproduce with `python scripts/validation/create_folds.py && python scripts/validation/validate_folds.py`.
+
+**Stage 3 PCA:** See the [PCA analysis and robustness checks](docs/stage_3_pca.md) and [component counts](results/pca/dimensions.csv). Reproduce with `python scripts/pca.py`.
+
+**Stage 4 single-attribute classifiers:** See the [methods and results](docs/stage_4_single_attribute.md) and [full attribute ranking](results/single_attribute/comparison.csv). Reproduce with `python scripts/single_attribute.py` after installing the pinned requirements.
 
 **Stage 5 complete-model comparison:** [docs/model_comparison.md](docs/model_comparison.md). Four tuned models were compared on the shared nested grouped folds. Gradient boosting has ROC AUC 0.9937 ± 0.0025 and the random forest 0.9927 ± 0.0028 (practically tied); logistic regression has 0.9860 and the decision tree 0.9800 (baseline 0.5). Results are in `results/models/`, the walkthrough is `notebooks/brian_model_comparison.ipynb` and the report section is `report/sections/brian_models.tex`. Reproduce with `python scripts/models/run_models.py`.
 
