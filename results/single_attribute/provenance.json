@@ -1,0 +1,34 @@
+{
+  "command": "python scripts/single_attribute.py",
+  "inputs": {
+    "data/processed/phishing_audited.csv": "13344ba9689f550c9c08847602e0c343d51aa08c8e7c2a6ad4b0c9b26c81e39b",
+    "results/validation/folds.csv": "37c79d4c8d577f7f5e62f9bdf8d7f8471a173c25e0c3e13e1dfc6f1c258a87d1"
+  },
+  "fold_seed": 20261206,
+  "outer_folds": 5,
+  "inner_folds": 5,
+  "selection_metric": "roc_auc",
+  "threshold": 0.5,
+  "model": "LogisticRegression",
+  "fixed_model_parameters": {
+    "solver": "lbfgs",
+    "l1_ratio": 0.0,
+    "max_iter": 2000
+  },
+  "c_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "tie_break": "First grid entry, the strongest regularization among exact ties.",
+  "baseline": "prevalence_baseline",
+  "versions": {
+    "python": "3.14.5",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}

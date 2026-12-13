@@ -1,0 +1,5 @@
+rule,retained_components,resamples,resample_share
+Kaiser,9,300,1.0000000000
+Broken stick,3,300,1.0000000000
+Condition number (10),17,10,0.0333333333
+Condition number (10),18,290,0.9666666667

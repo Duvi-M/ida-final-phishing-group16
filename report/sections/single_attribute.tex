@@ -1,0 +1,33 @@
+\section{Single-attribute classifiers}
+\label{sec:single-attribute}
+
+We fitted one L2-regularized logistic regression for each of the 30 original
+attributes. Each pipeline used only the one-hot indicators of the selected
+attribute. We reused the saved five outer and five inner folds defined in the
+evaluation protocol, grouping identical vectors using all 30 attributes.
+For each attribute and outer fold, we selected
+$C\in\{0.01,0.1,1,10\}$ by mean inner-fold ROC AUC, choosing the smallest $C$
+if scores tied. We refitted the selected pipeline on the outer training
+portion and predicted its held-out rows. The comparison baseline scores every
+held-out row with the training portion's phishing prevalence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{images/single_attribute/top_attributes.png}
+\caption{Eight highest-ranked attributes. The dashed line marks the
+prevalence baseline. Markers show outer-fold means and ROC AUC error bars show one standard deviation.}
+\label{fig:single-attribute}
+\end{figure}
+
+\texttt{SSLfinal\_State} ranked first in each outer fold with mean ROC AUC
+$0.894\pm0.015$. At threshold 0.5 it missed 701 phishing records and raised 527
+false alarms (85.7\% recall and 8.6\% false-positive rate, averaged across folds).
+\texttt{URL\_of\_Anchor} achieved $0.876\pm0.011$, with 1,652 misses and 36 false
+alarms (66.3\% recall and 0.6\% false-positive rate). Seventeen single-attribute
+models flagged no records at 0.5. The full comparison includes per-fold scores
+and predictions for every record and attribute.
+
+These estimates use the shared validation proposal under review. They describe
+performance on the historical benchmark, whose labels were inspected during
+exploration. The single-attribute results give the complete models a reference
+for evaluating the benefit of combining predictors.
